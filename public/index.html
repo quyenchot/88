@@ -70,12 +70,40 @@
         .banner { width: 100%; border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
         .banner img { width: 100%; display: block; object-fit: cover; }
 
-        .tab-switcher { display: flex; background-color: #707070; border-radius: 30px; height: 44px; margin-bottom: 5px; position: relative; }
-        .tab-btn { flex: 1; border: none; background: transparent; color: #fff; font-weight: bold; font-size: 15.5px; border-radius: 30px; cursor: pointer; transition: 0.2s; }
-        .tab-btn.active { background-color: #269a3c; }
-        .badge-68k { position: absolute; top: -10px; right: 52px; background: #ff1a1a; color: #ffff00; font-size: 11px; font-weight: bold; padding: 2px 6px; border-radius: 6px; }
+        .tab-switcher { 
+            display: flex; 
+            background-color: #707070; 
+            border-radius: 30px; 
+            height: 36px; 
+            margin-bottom: 5px; 
+            position: relative; 
+        }
+        .tab-btn { 
+            flex: 1; 
+            border: none; 
+            background: transparent; 
+            color: #fff; 
+            font-weight: bold; 
+            font-size: 13.5px; 
+            border-radius: 30px; 
+            cursor: pointer; 
+            transition: 0.2s; 
+        }
+        .tab-btn.active { 
+            background-color: #269a3c; 
+        }
+        .badge-68k { 
+            position: absolute; 
+            top: -11px; 
+            right: 45px; 
+            background: #ff1a1a; 
+            color: #ffff00; 
+            font-size: 10px; 
+            font-weight: bold; 
+            padding: 1px 5px; 
+            border-radius: 6px; 
+        }
 
-        /* Input Group Styles */
         .input-group { display: flex; align-items: center; background: #fff; border: 1.2px solid #399b49; border-radius: 7px; height: 46px; padding: 0 14px; margin-bottom: 9px; transition: 0.2s; }
         .input-group.error-border { border-color: #e60000; }
         .input-group i.prefix-icon { color: #269a3c; font-size: 18px; width: 25px; }
@@ -98,7 +126,6 @@
         .pwd-bars { display: flex; gap: 4px; }
         .pwd-bar { width: 40px; height: 6px; background-color: #e0e0e0; border-radius: 3px; transition: 0.3s; }
         
-        /* ĐÃ SỬA CHUẨN: Giữ nguyên tỷ lệ gốc, hiển thị to rõ rành mạch */
         .glow-notice-img { 
             display: block; 
             width: 100%; 
@@ -113,8 +140,35 @@
         .checkbox-row a { color: #269a3c; text-decoration: none; }
 
         .submit-wrapper { display: flex; justify-content: center; margin-bottom: 16px; position: relative; }
-        .submit-btn { width: 62%; height: 44px; background-color: #269a3c; color: #fff; border: none; border-radius: 24px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 6px rgba(38, 154, 60, 0.3); }
-        .gift-badge { position: absolute; top: -16px; right: 18%; display: flex; align-items: center; }
+        
+        .submit-btn { 
+            width: 62%; 
+            height: 44px; 
+            background-color: #269a3c; 
+            color: #fff; 
+            border: none; 
+            border-radius: 24px; 
+            font-size: 16px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            position: relative;
+            z-index: 1;
+            animation: btnPulseRing 1.6s infinite ease-in-out;
+        }
+
+        @keyframes btnPulseRing {
+            0% {
+                box-shadow: 0 0 0 0 rgba(38, 154, 60, 0.55);
+            }
+            70% {
+                box-shadow: 0 0 12px 8px rgba(38, 154, 60, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(38, 154, 60, 0);
+            }
+        }
+
+        .gift-badge { position: absolute; top: -16px; right: 18%; display: flex; align-items: center; z-index: 2; }
         .gift-badge .gift-icon { font-size: 24px; }
         .gift-badge .plus-68k { background: #ff1a1a; color: #ffff00; font-size: 11px; font-weight: bold; padding: 2px 6px; border-radius: 7px; margin-left: -4px; }
 
@@ -144,7 +198,6 @@
 
 <div class="app-container">
 
-    <!-- PHẦN TRÊN CỐ ĐỊNH -->
     <div class="fixed-top-section">
         <div class="header">
             <a href="#" class="back-btn"><i class="fa-solid fa-chevron-left"></i></a>
@@ -162,10 +215,8 @@
         </div>
     </div>
 
-    <!-- PHẦN DƯỚI CUỘN ĐỘC LẬP -->
     <div class="scrollable-form-section">
         
-        <!-- ================= FORM ĐĂNG NHẬP ================= -->
         <div id="form-login">
             <div class="input-group" id="group-login-user">
                 <i class="fa-solid fa-user prefix-icon"></i><span class="req">*</span>
@@ -221,7 +272,6 @@
             </div>
         </div>
 
-        <!-- ================= FORM ĐĂNG KÝ ================= -->
         <div id="form-register" class="hidden">
             <div class="input-group" id="group-reg-user">
                 <i class="fa-solid fa-user prefix-icon"></i><span class="req">*</span>
@@ -270,7 +320,6 @@
             </div>
             <div class="error-msg" id="err-reg-fullname"><i class="fa-solid fa-circle-exclamation"></i> <span>Họ tên không được để trống</span></div>
             
-            <!-- Ảnh nhấp nháy chuẩn kích thước gốc -->
             <img src="apng_dlzc_tsy_vi_0330.webp" alt="Lưu ý: Họ tên phải đúng với tên thẻ ngân hàng để rút tiền!" class="glow-notice-img">
 
             <div class="checkbox-row checked" id="reg-agree-box" onclick="toggleCheckbox(this)">
@@ -286,7 +335,6 @@
             <div class="quick-links two-links"><a href="#">Liên Hệ CSKH</a><a href="#">Chơi Thử</a></div>
         </div>
 
-        <!-- ================= FOOTER TẢI APP ================= -->
         <div class="divider"><span><i class="fa-solid fa-download"></i> TẢI APP</span></div>
         <div class="app-downloads">
             <a href="#" class="store-btn">
@@ -294,11 +342,11 @@
                 <div class="store-text"><small>IOS</small><strong>App Store</strong></div>
             </a>
             <a href="#" class="store-btn">
-                <svg width="24" height="24" viewBox="0 0 512 512">
-                    <path fill="#4caf50" d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1z"/>
-                    <path fill="#2196f3" d="M47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0z"/>
-                    <path fill="#ffeb3b" d="M472.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8z"/>
-                    <path fill="#f44336" d="M104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M3.609 1.814L13.792 12 3.61 22.186a1.99 1.99 0 0 1-.61-1.432V3.246c0-.544.222-1.062.609-1.432z" fill="#4285F4"/>
+                    <path d="M17.202 8.59L13.792 12l3.41 3.41 3.854-2.18c.666-.378.666-1.332 0-1.71l-3.854-2.93z" fill="#FBBC05"/>
+                    <path d="M13.792 12L3.609 22.186c.385.371.958.47 1.464.184l12.129-6.96L13.792 12z" fill="#EA4335"/>
+                    <path d="M17.202 8.59L5.073 1.63a1.482 1.482 0 0 0-1.464.184L13.792 12l3.41-3.41z" fill="#34A853"/>
                 </svg>
                 <div class="store-text"><small>ANDROID</small><strong>Google Play</strong></div>
             </a>
@@ -308,7 +356,6 @@
     </div>
 </div>
 
-<!-- ================= POPUPS ================= -->
 <div id="withdraw-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:9999; justify-content:center; align-items:flex-end;">
     <div style="background:#fff; width:100%; max-width:480px; border-top-left-radius: 20px; border-top-right-radius: 20px; padding: 22px;">
         <div style="text-align:center; font-size:16px; font-weight:bold; margin-bottom:14px; color:#333;">Nhập mật khẩu</div>
@@ -339,7 +386,6 @@
     </div>
 </div>
 
-<!-- Loading Overlay -->
 <div id="loading-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:10000; justify-content:center; align-items:center; flex-direction:column;">
     <i class="fa-solid fa-spinner fa-spin" style="color:#269a3c; font-size:50px;"></i>
     <div style="color:#fff; margin-top:15px; font-size:16px; font-weight:bold;">Đang xử lý...</div>
